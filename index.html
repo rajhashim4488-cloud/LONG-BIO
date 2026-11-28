@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="Update Free Fire profile bio using an Access Token with HSxMASTER's dark cyberpunk Bio Changer tool.">
+<meta name="theme-color" content="#07070c">
+<title>BIO CHANGER | @HSxMASTER</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com/"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap');
+:root {
+  --bg-dark: #07070c;
+  --card-bg: #111118;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --accent-pink: #ff2a7a;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #22d3ee;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg-dark);
+  color: #f1f5f9;
+  min-height: 100vh;
+  margin: 0;
+  padding: 18px 14px 36px;
+  display: flex;
+  justify-content: center;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(255, 42, 122, 0.10), transparent 42%);
+}
+.title-font { font-family: 'Rajdhani', sans-serif; }
+.panel-box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+}
+.logo-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  padding: 3.5px;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6, #ff2a7a);
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.28), 0 0 24px rgba(255, 42, 122, 0.25);
+}
+.step-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 42, 122, 0.18);
+  border: 1px solid rgba(255, 42, 122, 0.45);
+  color: #ff4d8d;
+  font-weight: 700;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.cyber-input, .cyber-textarea {
+  background: #0c0c13;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: monospace;
+  transition: all 0.25s ease;
+}
+.cyber-input:focus, .cyber-textarea:focus {
+  outline: none;
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 16px rgba(255, 42, 122, 0.25);
+}
+.btn-update {
+  background: linear-gradient(90deg, #9333ea 0%, #db2777 55%, #ec4899 100%);
+  box-shadow: 0 6px 24px rgba(219, 39, 119, 0.35);
+  transition: all 0.25s ease;
+}
+.btn-update:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(219, 39, 119, 0.5);
+}
+.btn-update:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.preset-chip {
+  background: #171723;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #e2e8f0;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.preset-chip:hover {
+  border-color: rgba(255, 42, 122, 0.55);
+  background: #1f1f30;
+}
+.social-pill {
+  background: #151520;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+.social-pill:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #1c1c2b;
+  transform: translateY(-1px);
+}
+.response-box {
+  background: rgba(12, 12, 20, 0.92);
+  border: 1px solid rgba(255, 42, 122, 0.25);
+  border-left: 3px solid var(--accent-pink);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #f8fafc;
+}
+.response-box::-webkit-scrollbar { width: 4px; }
+.response-box::-webkit-scrollbar-thumb { background: var(--accent-pink); border-radius: 4px; }
+.copy-btn-success {
+  background-color: #10b981 !important;
+  color: #fff !important;
+}
+.animate-in {
+  animation: fadeIn 0.35s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="w-full max-w-[460px] space-y-4">
+
+  <!-- Top Brand Header -->
+  <div class="flex flex-col items-center pt-1 pb-1">
+    <div class="logo-ring mb-3">
+      <img src="https://raw.githubusercontent.com/rajhashim4488-cloud/Logo.maker/main/logo.png" alt="HSxMASTER Logo" class="w-full h-full rounded-full object-cover bg-black">
+    </div>
+    <h1 class="text-3xl font-bold title-font tracking-wider text-white uppercase text-center leading-none">
+      BIO CHANGER
+    </h1>
+    <p class="text-xs font-semibold tracking-widest uppercase mt-1.5 text-cyan-400">
+      BY <span class="text-pink-400">@HSxMASTER</span>
+    </p>
+  </div>
+
+  <!-- How To Use Card -->
+  <div class="panel-box p-4">
+    <div class="flex items-center gap-2 mb-3">
+      <i class="fas fa-sliders-h text-pink-500 text-sm"></i>
+      <span class="text-xs font-bold text-white uppercase tracking-wider">HOW TO USE</span>
+    </div>
+    <div class="space-y-2.5 text-xs text-gray-300">
+      <div class="flex items-start gap-2.5">
+        <span class="step-badge">1</span>
+        <p class="text-gray-200">Apna valid <strong class="text-white">Access Token</strong> neeche input box mein paste karein.</p>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <span class="step-badge">2</span>
+        <p class="text-gray-200">Apna <strong class="text-white">New Bio</strong> likhein ya quick preset select karein.</p>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <span class="step-badge">3</span>
+        <p class="text-gray-200"><strong class="text-pink-400">UPDATE BIO</strong> button par tap karein aur live API response check karein.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access Token Input Card -->
+  <div class="panel-box p-4">
+    <div class="flex items-center justify-between mb-2.5">
+      <div>
+        <div class="text-xs font-bold text-white">Access Token</div>
+        <div class="text-[11px] text-gray-500">Paste your generated access_token</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="clearField('tokenInp')" class="px-2.5 py-1 rounded-lg bg-[#1b1b28] hover:bg-[#252538] border border-white/10 text-[11px] font-medium text-gray-300 flex items-center gap-1.5 transition">
+          <i class="fas fa-trash-alt text-[10px] text-gray-400"></i> Clear
+        </button>
+        <button type="button" onclick="pasteIntoField('tokenInp')" class="px-2.5 py-1 rounded-lg bg-pink-600/20 hover:bg-pink-600/35 border border-pink-500/40 text-[11px] font-semibold text-pink-300 flex items-center gap-1.5 transition">
+          <i class="fas fa-paste text-[10px]"></i> Paste
+        </button>
+      </div>
+    </div>
+
+    <div class="relative">
+      <input type="text" id="tokenInp" class="cyber-input w-full rounded-xl py-3 px-3.5 pr-9 text-xs placeholder-gray-600" placeholder="Enter your access token here..." autocomplete="off">
+      <button type="button" onclick="clearField('tokenInp')" id="clearTokenIcon" class="absolute right-3 top-3 text-gray-500 hover:text-red-400 transition hidden">
+        <i class="fas fa-times text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- New Bio Input Card -->
+  <div class="panel-box p-4 space-y-3">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-xs font-bold text-white">New Bio Text</div>
+        <div class="text-[11px] text-gray-500">Enter bio to set on profile</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bioCounter" class="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded-md">0 chars</span>
+        <button type="button" onclick="clearField('bioInp')" class="px-2.5 py-1 rounded-lg bg-[#1b1b28] hover:bg-[#252538] border border-white/10 text-[11px] font-medium text-gray-300 flex items-center gap-1.5 transition">
+          <i class="fas fa-times text-[10px] text-gray-400"></i> Clear
+        </button>
+      </div>
+    </div>
+
+    <textarea id="bioInp" rows="3" class="cyber-textarea w-full rounded-xl p-3 text-xs placeholder-gray-600 resize-none" placeholder="Write your new bio here..."></textarea>
+
+    <!-- Quick Bio Presets -->
+    <div>
+      <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Quick Bio Presets</div>
+      <div class="grid grid-cols-1 gap-1.5">
+        <button type="button" onclick="setPresetBio('⚡ HSxMASTER | Dominator on Duty')" class="preset-chip">
+          ⚡ HSxMASTER | Dominator on Duty
+        </button>
+        <button type="button" onclick="setPresetBio('🔥 Z!xu | Silent Grind • Loud Results')" class="preset-chip">
+          🔥 Z!xu | Silent Grind • Loud Results
+        </button>
+        <button type="button" onclick="setPresetBio('💎 Powered by @HSxMASTER • No Mercy')" class="preset-chip">
+          💎 Powered by @HSxMASTER • No Mercy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button type="button" onclick="updateBio()" id="submitBtn" class="btn-update w-full rounded-xl py-3.5 px-4 font-bold title-font text-white text-base tracking-widest uppercase flex items-center justify-center gap-2">
+    UPDATE BIO <i class="fas fa-bolt text-xs"></i>
+  </button>
+
+  <!-- Result Card -->
+  <div id="resultCard" class="hidden animate-in">
+    <div class="panel-box p-4 border-pink-500/30 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="statusBadge" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            UPDATED
+          </span>
+          <span id="statusSummary" class="text-xs font-semibold text-white">Bio request completed</span>
+        </div>
+        <button type="button" onclick="copyResponse()" id="copyRespBtn" class="text-[10px] bg-pink-600/30 hover:bg-pink-600 px-2.5 py-1 rounded-lg transition flex items-center gap-1 text-white">
+          <i class="fas fa-copy text-[10px]"></i> COPY
+        </button>
+      </div>
+
+      <div>
+        <div class="text-[10px] font-bold text-pink-400 uppercase tracking-wider mb-1.5">API Response</div>
+        <div id="apiResponseBox" class="response-box">Waiting for response...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Card -->
+  <div id="errorCard" class="hidden animate-in">
+    <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 text-center">
+      <i class="fas fa-exclamation-triangle text-red-500 text-xl mb-1.5"></i>
+      <h3 id="errorTitle" class="text-red-400 font-bold text-xs uppercase tracking-wider">Error</h3>
+      <p id="errorDesc" class="text-[11px] text-gray-400 mt-1">Something went wrong. Please check your token and bio.</p>
+    </div>
+  </div>
+
+  <!-- Connect Section -->
+  <div class="pt-2">
+    <p class="text-[10px] text-gray-400 text-center uppercase tracking-widest font-semibold mb-3">
+      CONNECT WITH @HSxMASTER
+    </p>
+    <div class="grid grid-cols-2 gap-2.5">
+      <a href="https://t.me/crackingteam22" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+          <i class="fab fa-telegram-plane text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">Telegram</span>
+      </a>
+      <a href="https://www.tiktok.com/@hsxmaster?_r=1&_t=ZS-9AoqYMyBi57" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
+          <i class="fab fa-tiktok text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">TikTok</span>
+      </a>
+      <a href="https://youtube.com/@rajahashim-n7n?si=kvmt9GHVH2xPkTDf" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center shrink-0">
+          <i class="fab fa-youtube text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">YouTube</span>
+      </a>
+      <a href="https://t.me/crackingteam22" target="_blank" class="social-pill">
+        <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+          <i class="fas fa-at text-xs"></i>
+        </span>
+        <span class="text-xs font-semibold text-gray-200">@HSxMASTER</span>
+      </a>
+    </div>
+
+    <div class="text-center mt-4">
+      <p class="text-[10px] text-gray-500 uppercase tracking-widest">
+        DEVELOPED BY <span class="text-pink-400 font-semibold">@HSxMASTER</span>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const tokenInp = document.getElementById('tokenInp');
+const bioInp = document.getElementById('bioInp');
+const clearTokenIcon = document.getElementById('clearTokenIcon');
+const bioCounter = document.getElementById('bioCounter');
+
+tokenInp.addEventListener('input', () => {
+  if (tokenInp.value.length > 0) {
+    clearTokenIcon.classList.remove('hidden');
+  } else {
+    clearTokenIcon.classList.add('hidden');
+  }
+});
+
+bioInp.addEventListener('input', () => {
+  bioCounter.textContent = `${bioInp.value.length} chars`;
+});
+
+function clearField(id) {
+  const el = document.getElementById(id);
+  el.value = '';
+  if (id === 'tokenInp') {
+    clearTokenIcon.classList.add('hidden');
+  }
+  if (id === 'bioInp') {
+    bioCounter.textContent = '0 chars';
+  }
+  el.focus();
+}
+
+async function pasteIntoField(id) {
+  const el = document.getElementById(id);
+  try {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      const txt = await navigator.clipboard.readText();
+      if (txt) {
+        el.value = txt.trim();
+        if (id === 'tokenInp') {
+          clearTokenIcon.classList.remove('hidden');
+        }
+        el.focus();
+        return;
+      }
+    }
+  } catch (e) {}
+  el.focus();
+  alert('Press and hold inside the input box to Paste');
+}
+
+function setPresetBio(text) {
+  bioInp.value = text;
+  bioCounter.textContent = `${bioInp.value.length} chars`;
+  bioInp.focus();
+}
+
+function showError(title, desc) {
+  document.getElementById('resultCard').classList.add('hidden');
+  document.getElementById('errorTitle').textContent = title;
+  document.getElementById('errorDesc').textContent = desc;
+  document.getElementById('errorCard').classList.remove('hidden');
+}
+
+async function updateBio() {
+  const accessToken = tokenInp.value.trim();
+  const newBio = bioInp.value.trim();
+  const btn = document.getElementById('submitBtn');
+  const resultCard = document.getElementById('resultCard');
+  const errorCard = document.getElementById('errorCard');
+  const statusBadge = document.getElementById('statusBadge');
+  const statusSummary = document.getElementById('statusSummary');
+  const responseBox = document.getElementById('apiResponseBox');
+
+  resultCard.classList.add('hidden');
+  errorCard.classList.add('hidden');
+
+  if (!accessToken) {
+    showError('Missing Access Token', 'Pehle apna Access Token enter karein.');
+    tokenInp.focus();
+    return;
+  }
+
+  if (!newBio) {
+    showError('Missing Bio', 'Pehle apna New Bio text enter karein.');
+    bioInp.focus();
+    return;
+  }
+
+  const endpoint = `https://xnf-free-api.vercel.app/bio?access_token=${encodeURIComponent(accessToken)}&bio=${encodeURIComponent(newBio)}`;
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> UPDATING BIO...';
+
+  try {
+    const res = await fetch(endpoint, { method: 'GET' });
+    const rawText = await res.text();
+    let formattedOutput = rawText;
+    let parsedJson = null;
+
+    try {
+      parsedJson = JSON.parse(rawText);
+      formattedOutput = JSON.stringify(parsedJson, null, 2);
+    } catch (e) {
+      formattedOutput = rawText || 'Empty response from server';
+    }
+
+    const looksFailed =
+      !res.ok ||
+      (parsedJson && (parsedJson.error || parsedJson.status === 'error' || parsedJson.success === false));
+
+    if (looksFailed) {
+      statusBadge.textContent = `HTTP ${res.status}`;
+      statusBadge.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-red-500/15 text-red-300 border border-red-500/30';
+      statusSummary.textContent = 'Bio update failed / check response';
+    } else {
+      statusBadge.textContent = `HTTP ${res.status} OK`;
+      statusBadge.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      statusSummary.textContent = 'Bio request sent successfully';
+    }
+
+    responseBox.textContent = formattedOutput;
+    resultCard.classList.remove('hidden');
+  } catch (err) {
+    showError(
+      'Network / CORS Error',
+      'API se connect nahi ho saka. Agar browser mein CORS block ho raha ho ya API down ho to dobara try karein.'
+    );
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'UPDATE BIO <i class="fas fa-bolt text-xs"></i>';
+  }
+}
+
+function copyResponse() {
+  const text = document.getElementById('apiResponseBox').textContent;
+  const copyBtn = document.getElementById('copyRespBtn');
+  if (!text || text === 'Waiting for response...') return;
+
+  const done = () => {
+    const prev = copyBtn.innerHTML;
+    copyBtn.innerHTML = '<i class="fas fa-check text-[10px]"></i> COPIED';
+    copyBtn.classList.add('copy-btn-success');
+    setTimeout(() => {
+      copyBtn.innerHTML = prev;
+      copyBtn.classList.remove('copy-btn-success');
+    }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  cb();
+}
+
+bioInp.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    updateBio();
+  }
+});
+</script>
+</body>
+</html>
